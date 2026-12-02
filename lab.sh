@@ -36,7 +36,6 @@ fi
 echo "Повідомлення про помилки 404:"
 awk '$9 == 404' "$LOGFILE"
 
-echo "Кількість помилок 404:"
-awk '$9 == 404 {count++} END {print count+0}' "$LOGFILE"
+awk '$9 == 404 {count++} END {print "Кількість 404: " count+0}' "$LOGFILE"
 
 echo "Роботу виконано"
