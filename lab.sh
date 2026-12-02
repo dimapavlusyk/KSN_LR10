@@ -34,8 +34,9 @@ fi
 
 # 13. Пошук помилок 404
 echo "Повідомлення про помилки 404:"
-awk '$9 == 404' "$LOGFILE"
+grep -E 'HTTP/[0-9.]+" 404 ' "$LOGFILE" || true
 
-awk '$9 == 404 {count++} END {print "Кількість 404: " count+0}' "$LOGFILE"
+COUNT=$(grep -Ec 'HTTP/[0-9.]+" 404 ' "$LOGFILE" || true)
+echo "Кількість 404: $COUNT"
 
 echo "Роботу виконано"
